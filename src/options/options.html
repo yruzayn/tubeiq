@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="options.css" />
+    <title>TubeIQ — Settings</title>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hd">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <rect x="2" y="13" width="3.4" height="7" rx="1" fill="#fff" />
+          <rect x="7" y="9" width="3.4" height="11" rx="1" fill="#fff" />
+          <rect x="12" y="5" width="3.4" height="15" rx="1" fill="#fff" />
+          <path d="M16.5 4.5 L22 8 L16.5 11.5 Z" fill="#fff" />
+        </svg>
+        <h1>TubeIQ Settings</h1>
+      </header>
+
+      <section class="card">
+        <h2>Display</h2>
+        <label class="tog"><span>Enable TubeIQ overlay</span><input type="checkbox" data-key="enabled" /></label>
+        <label class="tog"><span>Show panel on watch / Shorts pages</span><input type="checkbox" data-key="showWatch" /></label>
+        <label class="tog"><span>Show panel on channel pages</span><input type="checkbox" data-key="showChannel" /></label>
+        <label class="tog"><span>Show panel on search pages</span><input type="checkbox" data-key="showSearch" /></label>
+        <label class="tog"><span>Start panels collapsed</span><input type="checkbox" data-key="collapsed" /></label>
+        <label class="tog"><span>Outlier-score badges on thumbnails</span><input type="checkbox" data-key="badges" /></label>
+        <label class="tog"><span>Subscriber count on thumbnails <span class="opt">(home/search; faster with API key)</span></span><input type="checkbox" data-key="subBadges" /></label>
+        <label class="tog"><span>Top-bar "my channel" stat strip <span class="opt">(auto-detects your channel)</span></span><input type="checkbox" data-key="masthead" /></label>
+      </section>
+
+      <section class="card">
+        <h2>Your channel &amp; estimates</h2>
+        <p class="muted">Your channel powers the top-bar strip. The niche and your audience's location tune revenue estimates — audience location matters most (US/UK/CA/AU views pay several times more than others). Estimates are always rough ranges, never exact.</p>
+        <div class="row">
+          <input id="myChannel" type="text" placeholder="@yourhandle  (or full channel URL)" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="row">
+          <label class="opt" for="niche" style="min-width:90px">Revenue niche</label>
+          <select id="niche">
+            <option value="">Auto-detect</option>
+            <option value="finance">Finance</option>
+            <option value="business">Business</option>
+            <option value="realestate">Real estate</option>
+            <option value="tech">Tech</option>
+            <option value="education">Education</option>
+            <option value="howto">How-to</option>
+            <option value="health">Health / fitness</option>
+            <option value="beauty">Beauty</option>
+            <option value="news">News</option>
+            <option value="food">Food</option>
+            <option value="travel">Travel</option>
+            <option value="vlog">Vlog</option>
+            <option value="lifestyle">Lifestyle</option>
+            <option value="gaming">Gaming</option>
+            <option value="entertainment">Entertainment</option>
+            <option value="comedy">Comedy</option>
+            <option value="kids">Kids</option>
+            <option value="music">Music</option>
+          </select>
+          <button id="saveChannel" class="btn sm" type="button">Save</button>
+        </div>
+        <div class="row">
+          <label class="opt" for="audienceGeo" style="min-width:90px">Audience location</label>
+          <select id="audienceGeo">
+            <option value="us">US / UK / CA / AU (highest pay)</option>
+            <option value="mixed">Mixed / worldwide</option>
+            <option value="tier3">India / SE Asia / LATAM</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>YouTube Data API key <span class="opt">(optional)</span></h2>
+        <p class="muted">
+          TubeIQ works without a key by reading the page. Add a free
+          <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3</a>
+          key for exact like / comment counts and full channel totals.
+        </p>
+        <div class="row">
+          <input id="apiKey" type="password" placeholder="AIza…" autocomplete="off" spellcheck="false" />
+          <button id="toggleKey" class="btn ghost sm" type="button">Show</button>
+        </div>
+        <div class="row">
+          <button id="save" class="btn">Save</button>
+          <button id="test" class="btn ghost" type="button">Test key</button>
+          <span id="status" class="status"></span>
+        </div>
+        <details class="help">
+          <summary>How to get a key</summary>
+          <ol>
+            <li>Open the <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a> and create (or pick) a project.</li>
+            <li>Enable <b>YouTube Data API v3</b> under APIs &amp; Services → Library.</li>
+            <li>Go to Credentials → Create credentials → API key, then paste it above.</li>
+          </ol>
+          <p class="muted">The key is stored only in your browser (chrome.storage.sync) and is sent solely to googleapis.com.</p>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>VPH backend <span class="opt">(optional — accurate live velocity)</span></h2>
+        <p class="muted">
+          By default VPH is the lifetime average (total views ÷ age). For true
+          <b>current</b> velocity — like vidIQ — self-host the
+          <a href="https://github.com/" target="_blank" rel="noopener">TubeIQ VPH backend</a>
+          (a free Cloudflare Worker; see <code>backend/README.md</code>) and paste its URL here.
+          It snapshots view counts over time so VPH is <b>measured</b>, not estimated. Only
+          public <code>{videoId, viewCount}</code> are sent; no personal data.
+        </p>
+        <div class="row">
+          <input id="vphBackend" type="text" placeholder="https://tubeiq-vph.you.workers.dev" autocomplete="off" spellcheck="false" />
+          <button id="saveVph" class="btn">Save</button>
+        </div>
+        <p class="muted">Leave blank to keep the lifetime-average VPH. Accuracy builds over a day or two as the backend accumulates snapshots.</p>
+      </section>
+
+      <footer class="ft muted">TubeIQ v1.18.25 — local, no tracking.</footer>
+    </div>
+
+    <script src="options.js"></script>
+  </body>
+</html>

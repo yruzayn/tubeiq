@@ -1,0 +1,68 @@
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../fonts/inter-var.woff2") format("woff2");
+}
+:root {
+  --bg: #0f1018;
+  --card: #1b1d29;
+  --text: #e8e8f0;
+  --muted: #9aa0b4;
+  --accent1: #ff1f52;
+  --accent2: #b21bd0;
+  --line: rgba(255, 255, 255, 0.08);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.page { max-width: 640px; margin: 0 auto; padding: 28px 20px 60px; }
+.hd { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+.hd svg {
+  background: linear-gradient(100deg, var(--accent1), var(--accent2));
+  padding: 7px; border-radius: 11px;
+}
+.hd h1 { font-size: 22px; margin: 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+.card h2 { margin: 0 0 14px; font-size: 16px; }
+.opt { color: var(--muted); font-weight: 400; font-size: 13px; }
+.muted { color: var(--muted); }
+a { color: #ff5e86; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.tog {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 0; border-bottom: 1px solid var(--line);
+}
+.tog:last-child { border-bottom: 0; }
+.tog input { width: 18px; height: 18px; accent-color: #ff2b5e; cursor: pointer; }
+
+.row { display: flex; gap: 10px; align-items: center; margin: 12px 0; flex-wrap: wrap; }
+input[type="password"], input[type="text"] {
+  flex: 1; min-width: 220px; background: #14151f; border: 1px solid var(--line);
+  color: var(--text); border-radius: 9px; padding: 10px 12px; font: inherit;
+}
+input:focus { outline: none; border-color: #ff5e86; }
+.btn {
+  appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700; color: #fff;
+  border-radius: 9px; padding: 10px 16px; background: linear-gradient(100deg, var(--accent1), var(--accent2));
+}
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: #232634; border: 1px solid var(--line); color: var(--text); }
+.btn.sm { padding: 8px 12px; }
+.status { font-weight: 600; }
+.status.ok { color: #2bd576; }
+.status.err { color: #ff5d5d; }
+
+.help { margin-top: 14px; }
+.help summary { cursor: pointer; color: var(--muted); }
+.help ol { margin: 10px 0; padding-left: 20px; }
+.help li { margin: 5px 0; }
+.ft { text-align: center; margin-top: 24px; font-size: 12px; }

@@ -1,0 +1,73 @@
+{
+  "manifest_version": 3,
+  "name": "TubeIQ — YouTube Analytics & SEO",
+  "version": "1.18.25",
+  "description": "vidIQ-style YouTube overlay: outlier scores, video & channel analytics, revenue estimates, keyword research & AI channel export.",
+  "minimum_chrome_version": "111",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "TubeIQ",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "src/options/options.html",
+  "background": {
+    "service_worker": "src/background/service_worker.js"
+  },
+  "permissions": ["storage", "activeTab", "clipboardWrite"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://m.youtube.com/*",
+    "https://i.ytimg.com/*",
+    "https://*.ytimg.com/*",
+    "https://yt3.ggpht.com/*",
+    "https://*.ggpht.com/*",
+    "https://yt3.googleusercontent.com/*",
+    "https://*.googleusercontent.com/*",
+    "https://suggestqueries.google.com/*",
+    "https://www.googleapis.com/*",
+    "https://*.workers.dev/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*"],
+      "js": ["src/main/inject_main.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*"],
+      "js": [
+        "src/lib/format.js",
+        "src/lib/seo.js",
+        "src/lib/outlier.js",
+        "src/lib/estimate.js",
+        "src/lib/cards.js",
+        "src/content/transcript.js",
+        "src/content/ui.js",
+        "lib/jszip.min.js",
+        "src/content/export.js",
+        "src/content/badges.js",
+        "src/content/masthead.js",
+        "src/content/inline.js",
+        "src/content/askai.js",
+        "src/content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["fonts/inter-var.woff2", "fonts/dm-sans.woff2"],
+      "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*"]
+    }
+  ]
+}

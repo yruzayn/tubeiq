@@ -1,0 +1,98 @@
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../fonts/inter-var.woff2") format("woff2");
+}
+:root {
+  --bg: #12131c;
+  --card: #1b1d29;
+  --text: #e8e8f0;
+  --muted: #9aa0b4;
+  --accent1: #ff1f52;
+  --accent2: #b21bd0;
+  --line: rgba(255, 255, 255, 0.08);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  width: 340px;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.hd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  background: linear-gradient(100deg, var(--accent1), var(--accent2));
+}
+.hd .name { font-weight: 800; font-size: 15px; flex: 1; letter-spacing: 0.2px; }
+.gear {
+  appearance: none; border: 0; background: rgba(255, 255, 255, 0.15);
+  color: #fff; width: 26px; height: 26px; border-radius: 7px; cursor: pointer; font-size: 14px;
+}
+.gear:hover { background: rgba(255, 255, 255, 0.28); }
+main { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.muted { color: var(--muted); }
+.sec-title {
+  font-size: 10.5px; color: var(--muted); text-transform: uppercase;
+  letter-spacing: 0.7px; font-weight: 700; margin-bottom: 8px;
+}
+
+/* context */
+.scoreRow { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.gauge {
+  width: 58px; height: 58px; border-radius: 50%; flex: none;
+  background: conic-gradient(var(--c) calc(var(--p) * 1%), rgba(255, 255, 255, 0.1) 0);
+  display: grid; place-items: center;
+}
+.gauge .in {
+  width: 46px; height: 46px; border-radius: 50%; background: var(--card);
+  display: grid; place-items: center; text-align: center;
+}
+.gauge b { font-size: 17px; }
+.gauge .in span { font-size: 8.5px; color: var(--muted); }
+.ttl { font-weight: 700; font-size: 13px; max-height: 36px; overflow: hidden; }
+.grade { display: inline-block; padding: 1px 7px; border-radius: 6px; font-weight: 800; color: #12131c; margin-right: 6px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+.tile { background: #14151f; border: 1px solid var(--line); border-radius: 9px; padding: 8px; }
+.tile .v { font-size: 15px; font-weight: 700; }
+.tile .k { font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; margin-top: 2px; }
+
+/* keyword */
+.kwbox { display: flex; gap: 6px; }
+.kwbox input {
+  flex: 1; min-width: 0; background: #14151f; border: 1px solid var(--line);
+  color: var(--text); border-radius: 8px; padding: 8px 9px; font: inherit;
+}
+.kwbox input:focus { outline: none; border-color: #ff5e86; }
+.btn {
+  appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700; color: #fff;
+  border-radius: 8px; padding: 8px 12px; background: linear-gradient(100deg, var(--accent1), var(--accent2));
+}
+.btn:hover { filter: brightness(1.08); }
+.btn.sm { padding: 7px 11px; }
+.kwlist { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; max-height: 190px; overflow: auto; }
+.kwitem { display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 7px; }
+.kwitem:hover { background: #14151f; }
+.kwitem .t { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kwitem .cp, .kwitem a { color: var(--muted); cursor: pointer; font-size: 11px; text-decoration: none; }
+.kwitem .cp:hover, .kwitem a:hover { color: #ff5e86; }
+
+/* toggles */
+.toggles { display: flex; flex-direction: column; gap: 9px; }
+.tog { display: flex; align-items: center; justify-content: space-between; font-weight: 500; }
+.tog input { width: 16px; height: 16px; accent-color: #ff2b5e; cursor: pointer; }
+
+.ft {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px; border-top: 1px solid var(--line);
+}
+.ft a { color: #ff5e86; text-decoration: none; font-weight: 600; }
+.ft a:hover { text-decoration: underline; }

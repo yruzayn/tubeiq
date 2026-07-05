@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>TubeIQ panel preview</title>
+    <style>
+      body {
+        margin: 0; padding: 28px; background: #0f0f0f; color: #fff;
+        font-family: system-ui, sans-serif; display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start;
+      }
+      .col { width: 344px; }
+      h3 { color: #aaa; font-weight: 600; font-size: 13px; margin: 0 0 10px; }
+    </style>
+  </head>
+  <body>
+    <div class="col"><h3>Watch / Shorts</h3><div id="watch"></div></div>
+    <div class="col"><h3>Channel</h3><div id="channel"></div></div>
+    <div class="col"><h3>Search · Keywords</h3><div id="search"></div></div>
+
+    <script src="../src/lib/format.js"></script>
+    <script src="../src/lib/seo.js"></script>
+    <script src="../src/content/ui.js"></script>
+    <script>
+      const F = window.TIQFormat, S = window.TIQSeo, UI = window.TIQUI;
+      const noop = () => {};
+      const handlers = { collapsed: false, onToggle: noop, onOptions: noop, onCopyTags: noop, onCopyText: noop };
+
+      // ---- watch ----
+      const title = "5 Editing Tricks That Save Hours (2026 Tutorial)";
+      const description =
+        "In this video I share 5 editing tricks for faster video editing. " +
+        "These editing tricks will save you hours every week.\n\n" +
+        "Subscribe: https://youtube.com\n0:00 Intro\n1:20 Trick one\n2:45 Trick two\n4:10 Trick three\n#editing #tutorial #premiere";
+      const keywords = ["editing","editing tricks","video editing","tutorial 2026","premiere pro","davinci resolve","editing tips","fast editing","youtube editing","content creation"];
+      const views = 184213, likes = 9421, comments = 312;
+      const pub = new Date(Date.now() - 52 * 3600 * 1000); // 52h ago
+      const hours = F.hoursSince(pub), vph = views / hours;
+      UI.renderWatch(UI.ensureHost(document.getElementById("watch")), {
+        videoId: "abc", title, viewCount: views, likes, comments, lengthSeconds: 734,
+        keywords, subs: 248000, publishDate: pub, ageText: "Published " + F.timeAgo(pub),
+        vph, vpd: vph * 24, engagement: (likes + comments) / views, likeRatio: likes / views,
+        apiUsed: true, seo: S.analyze({ title, description, keywords }),
+      }, handlers);
+
+      // ---- channel ----
+      UI.renderChannel(UI.ensureHost(document.getElementById("channel")), {
+        name: "Creator Studio", subs: 248000, videoCount: 412, totalViews: 38400000,
+        avgViews: Math.round(38400000 / 412), joinDate: "Mar 3, 2019", country: "US", apiUsed: true,
+      }, handlers);
+
+      // ---- search ----
+      const sShadow = UI.ensureHost(document.getElementById("search"));
+      UI.renderSearch(sShadow, { query: "video editing", wordCount: 2, charCount: 13 },
+        Object.assign({}, handlers, { onKeyword: noop }));
+      UI.renderSuggestions(sShadow, "video editing",
+        ["video editing tutorial","video editing for beginners","video editing apps","video editing software free","video editing capcut","video editing pc"],
+        handlers);
+    </script>
+  </body>
+</html>

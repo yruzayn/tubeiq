@@ -1,0 +1,19 @@
+name = "tubeiq-vph"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+# D1 database binding. Create it with:  wrangler d1 create tubeiq_vph
+# then paste the printed database_id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "tubeiq_vph"
+database_id = "f8086d66-36b6-4d54-9dcc-14811f13b62f"
+
+# Two crons: "*/3 …" pulls seed channels' RSS feeds (discovery, no quota); "*/2 …"
+# snapshots tracked videos' stats via the Data API (builds the time-series).
+[triggers]
+crons = ["*/3 * * * *", "*/2 * * * *", "7,37 * * * *"]
+
+# Secrets (NOT stored here). Add them with:
+#   wrangler secret put YT_API_KEY      # YouTube Data API v3 key (snapshot cron)
+#   wrangler secret put ADMIN_TOKEN     # any random string; gates /seed-channels
